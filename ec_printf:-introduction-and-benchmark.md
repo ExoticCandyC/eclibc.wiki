@@ -324,5 +324,60 @@ A string
 # ⏱️ Benchmark
 The function "ec_performance_compare" from <ec/benchmark/compare.h> has been used to compare the performance "ec_printf" VS the standard "printf" functions. 15,000,000 iterations is used for each benchmark.
 
-<p align="center"><img src="https://quickchart.io/chart?backgroundColor=rgb(255,255,255)&c=%7B%0A%20%20type%3A%20%27radar%27%2C%0A%20%20%20%20backgroundColor%3A%20%27rgba(255%2C%2099%2C%20132%2C%200.2)%27%2C%0A%20%20data%3A%20%7B%0A%20%20%20%20labels%3A%20%5B%0A%20%20%20%20%20%20%5B%27Constant%20strings%27%2C%20%27no%20formatting%27%5D%2C%0A%20%20%20%20%20%20%27Floating%20Point%27%2C%0A%20%20%20%20%20%20%27Complex%20formating%27%2C%0A%20%20%20%20%5D%2C%0A%20%20%20%20datasets%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27eclibc%20-%20ec_printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(233%2C%2017%2C%20213%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(233%2C%2017%2C%20213)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(199%2C%2019%2C%20149)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B2.261111%2C%202.909315%2C%203.188594%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27glibc%20-%20printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(54%2C%20162%2C%20235%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B0.975450%2C%204.369055%2C%205.053090%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%5D%2C%0A%20%20%7D%2C%0A%20%20options%3A%20%7B%0A%20%20%20%20title%3A%20%7B%0A%20%20%20%20%20%20display%3A%20true%2C%0A%20%20%20%20%20%20text%3A%20%5B%2715%2C000%2C000%20iterations%20time%27%2C%20%27Unit%3A%20Seconds%20-%20Less%20is%20better%27%5D%2C%0A%20%20%20%20%7D%2C%0A%20%20%7D%2C%0A%7D%0A" /></p>
+<p align="center"><img src="https://quickchart.io/chart?backgroundColor=rgb(255,255,255)&c=%7B%0A%20%20type%3A%20%27radar%27%2C%0A%20%20%20%20backgroundColor%3A%20%27rgba(255%2C%2099%2C%20132%2C%200.2)%27%2C%0A%20%20data%3A%20%7B%0A%20%20%20%20labels%3A%20%5B%0A%20%20%20%20%20%20%5B%27Constant%20strings%27%2C%20%27no%20formatting%27%5D%2C%0A%20%20%20%20%20%20%27Floating%20Point%27%2C%0A%20%20%20%20%20%20%27Complex%20formatting%27%2C%0A%20%20%20%20%5D%2C%0A%20%20%20%20datasets%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27eclibc%20-%20ec_printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(233%2C%2017%2C%20213%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(233%2C%2017%2C%20213)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(199%2C%2019%2C%20149)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B2.261111%2C%202.909315%2C%203.188594%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27glibc%20-%20printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(54%2C%20162%2C%20235%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B0.975450%2C%204.369055%2C%205.053090%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%5D%2C%0A%20%20%7D%2C%0A%20%20options%3A%20%7B%0A%20%20%20%20title%3A%20%7B%0A%20%20%20%20%20%20display%3A%20true%2C%0A%20%20%20%20%20%20text%3A%20%5B%2715%2C000%2C000%20iterations%20time%27%2C%20%27Unit%3A%20Seconds%20-%20Less%20is%20better%27%5D%2C%0A%20%20%20%20%7D%2C%0A%20%20%7D%2C%0A%7D%0A" /></p>
 
+## Comparison log output
+
+### Constant strings - no formatting
+
+As you can see, the only downfall of ec_printf compared to the standard printf is printing constant strings, in which, the standard printf function performs more than 2x faster.
+
+```
+Comparison test results:
+	Iterations: 15000000
+	GLibC printf:
+		Start:	Tue Aug  9 23:03:33 2022
+		Finish:	Tue Aug  9 23:03:34 2022
+		Elapsed time: 975450[us]
+	ECLibC ec_printf:
+		Start:	Tue Aug  9 23:03:34 2022
+		Finish:	Tue Aug  9 23:03:36 2022
+		Elapsed time: 2261111[us]
+	GLibC printf is 231.8018350505% faster than ECLibC ec_printf.
+```
+
+### Floating Point formatting 
+
+When it comes to formatting and putting arguments inside a format string, even though ec_printf is considering WAY more variables than the standard printf function, ec_printf works 50-60% faster than the standard printf function.
+
+```
+Comparison test results:
+	Iterations: 15000000
+	GLibC printf:
+		Start:	Tue Aug  9 23:04:34 2022
+		Finish:	Tue Aug  9 23:04:39 2022
+		Elapsed time: 4369055[us]
+	ECLibC ec_printf:
+		Start:	Tue Aug  9 23:04:39 2022
+		Finish:	Tue Aug  9 23:04:42 2022
+		Elapsed time: 2909315[us]
+	ECLibC ec_printf is 150.1746974803% faster than GLibC printf.
+```
+
+### Complex formatting
+
+Complex formatting and padding and having many specifiers inside the format string is the down fall of the standard printf function and it is where ec_printf function can perform 155-165% faster while delivering more functionality.
+
+```
+Comparison test results:
+	Iterations: 15000000
+	GLibC printf:
+		Start:	Tue Aug  9 23:02:00 2022
+		Finish:	Tue Aug  9 23:02:05 2022
+		Elapsed time: 5053090[us]
+	ECLibC ec_printf:
+		Start:	Tue Aug  9 23:02:05 2022
+		Finish:	Tue Aug  9 23:02:08 2022
+		Elapsed time: 3188594[us]
+	ECLibC ec_printf is 158.4739229893% faster than GLibC printf.
+```
