@@ -30,8 +30,8 @@ The only specifier in this function that doesn't act like the way it does in pri
 ## Standard C specifiers
 <table align="center">
   <tr>
-    <th><h3>Specifier</h3></th>
-    <th><h3>Output</h3></th>
+    <th>Specifier</th>
+    <th>Output</th>
   </tr>
   <tr>
     <th> d or i </th>
@@ -90,15 +90,15 @@ The only specifier in this function that doesn't act like the way it does in pri
 ## Modified length specifiers
 <table align="center">
   <tr>
-    <th><h3></h3></th>
-    <th colspan="4"><h3>Output</h3></th>
+    <th></th>
+    <th colspan="4">Output</th>
   </tr>
   <tr>
-    <th><h3>Length:</h3></th>
-    <th><h3>h</h3></th>
-    <th><h3>(none)</h3></th>
-    <th><h3>l</h3></th>
-    <th><h3>ll or L or q</h3></th>
+    <th>Length:</th>
+    <th>h</th>
+    <th>(none)</th>
+    <th>l</th>
+    <th>ll or L or q</th>
   </tr>
   <tr>
     <th> Signed integer </th>
@@ -131,10 +131,10 @@ The only specifier in this function that doesn't act like the way it does in pri
 ## ECC eclibc specifiers
 <table align="center">
   <tr>
-    <th><h3>Specifier</h3></th>
-    <th><h3>Input</h3></th>
-    <th><h3>Output</h3></th>
-    <th><h3>Example</h3></th>
+    <th>Specifier</th>
+    <th>Input</th>
+    <th>Output</th>
+    <th>Example</th>
   </tr>
   <tr>
     <th colspan="4">Time format specifiers</th>
