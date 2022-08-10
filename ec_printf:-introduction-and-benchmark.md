@@ -9,6 +9,9 @@ The main difference between ec_printf and the standard printf is the addition of
 
 To use eclibc additional formats, the format should be a sub-sequence beginning with `%!`
 
+# ⚠️ Warning
+This function is not thread safe, and if it is supposed to be used in multiple threads, one should either use the thread safe version of this function, or use a mutex to make sure this function is not invoked multiple times simultaneously.
+
 # ⚙️ Parameters
 <img src="https://img.shields.io/badge/Parameter-const%20char%20%2A%20format-97328C" height="30" /><br />
 
