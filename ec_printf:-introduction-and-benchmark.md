@@ -354,18 +354,24 @@ Comparison test results:
 
 When it comes to formatting and putting arguments inside a format string, even though ec_printf is considering WAY more variables than the standard printf function, ec_printf works 50-60% faster than the standard printf function.
 
+```c
+NulFile = fopen("/dev/null", "w");
+fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
+ec_fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
+```
+
 ```
 Comparison test results:
-	Iterations: 15000000
+    Iterations: 15000000
 	GLibC printf:
-		Start:	Tue Aug  9 23:04:34 2022
-		Finish:	Tue Aug  9 23:04:39 2022
-		Elapsed time: 4369055[us]
+		Start:	Wed Aug 10 17:36:07 2022
+		Finish:	Wed Aug 10 17:36:16 2022
+		Elapsed time: 8952455[us]
 	ECLibC ec_printf:
-		Start:	Tue Aug  9 23:04:39 2022
-		Finish:	Tue Aug  9 23:04:42 2022
-		Elapsed time: 2909315[us]
-	ECLibC ec_printf is 150.1746974803% faster than GLibC printf.
+		Start:	Wed Aug 10 17:36:16 2022
+		Finish:	Wed Aug 10 17:36:19 2022
+		Elapsed time: 3605055[us]
+	ECLibC ec_printf is 248.3306079934% faster than GLibC printf.
 ```
 
 ### Complex formatting
