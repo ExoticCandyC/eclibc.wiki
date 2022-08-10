@@ -325,7 +325,7 @@ A string
 
 ## 📄 ec_printf_safe VS ec_printf
 
-<p align="center"><img src="https://quickchart.io/chart/render/zm-7040c695-de52-4291-9f30-3007f5fd51e0?f=.png" /></p>
+<p align="center"><img src="https://quickchart.io/chart/render/zm-b5eb994d-2ce4-4f1a-a232-680049fd2c4f?f=.png" /></p>
 
 ## 📄 ec_printf_safe VS printf
 
