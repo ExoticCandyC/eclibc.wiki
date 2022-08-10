@@ -9,8 +9,7 @@ The main difference between ec_printf and the standard printf is the addition of
 
 To use eclibc additional formats, the format should be a sub-sequence beginning with `%!`
 
-# ❕ Notice
-This function has a faster, but thread-unsafe, version [ec_printf](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf:-introduction-and-benchmark).
+This function is a slower, but thread safe version of [ec_printf](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf:-introduction-and-benchmark).
 
 # ⚙️ Parameters
 <img src="https://img.shields.io/badge/Parameter-const%20char%20%2A%20format-97328C" height="30" /><br />
