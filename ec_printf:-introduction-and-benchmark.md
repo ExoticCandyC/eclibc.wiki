@@ -336,6 +336,12 @@ The function "ec_performance_compare" from <ec/benchmark/compare.h> has been use
 
 As you can see, the only downfall of ec_printf compared to the standard printf is printing constant strings, in which, the standard printf function performs more than 2x faster.
 
+```c
+NulFile = fopen("/dev/null", "w");
+   fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+ec_fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+```
+
 ```
 Comparison test results:
 	Iterations: 15000000
