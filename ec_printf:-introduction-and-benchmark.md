@@ -284,3 +284,39 @@ The only specifier in this function that doesn't act like the way it does in pri
   </tr>
 </table>
 
+# ↩️ Return Value
+Unlike the standard C printf function, this function has no return values. The calculation of the return value is eliminated in favor of speed.
+
+The function that returns the printed number of characters will be implemented in the future releases. (It will be called ec_nprintf)
+
+# 💡 Example
+
+```c
+/* ec_printf example */
+#include <ec/io.h>
+
+int main()
+{
+    ec_printf ("Characters: %c %c \n", 'a', 65);
+    ec_printf ("Decimals: %d %ld\n", 1977, 650000L);
+    ec_printf ("Preceding with blanks: %10d \n", 1977);
+    ec_printf ("Preceding with zeros: %010d \n", 1977);
+    ec_printf ("Some different radices: %d %x %o %x %o \n", 100, 100, 100, 100, 100);
+    ec_printf ("floats: %4.2f %+.0e %E \n", 3.1416, 3.1416, 3.1416);
+    ec_printf ("Width trick: %*d \n", 5, 10);
+    ec_printf ("%s \n", "A string");
+    return 0;
+}
+```
+
+Output:
+```
+Characters: a A 
+Decimals: 1977 650000
+Preceding with blanks:       1977 
+Preceding with zeros:       1977 
+Some different radices: 100 64 144 64 144 
+floats: 3.14 3.0 3.141599 
+Width trick: d 
+A string
+```
