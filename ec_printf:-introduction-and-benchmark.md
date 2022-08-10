@@ -27,7 +27,7 @@ To use additional formats introduced in eclibc, you should follow this prototype
 
 The only specifier in this function that doesn't act like the way it does in printf is printing a double value in it's scientific form. It will be added in future releases.
 
-## Standard C specifiers
+## 📙 Standard C specifiers
 <table align="center">
   <tr>
     <th>Specifier</th>
@@ -87,7 +87,7 @@ The only specifier in this function that doesn't act like the way it does in pri
   </tr>
 </table>
 
-## Modified length specifiers
+## 📏 Modified length specifiers
 <table align="center">
   <tr>
     <th></th>
@@ -128,7 +128,7 @@ The only specifier in this function that doesn't act like the way it does in pri
   </tr>
 </table>
 
-## ECC eclibc specifiers
+## 📗 ECC eclibc specifiers
 <table align="center">
   <tr>
     <th>Specifier</th>
