@@ -13,7 +13,7 @@ To use eclibc additional formats, the format should be a sub-sequence beginning 
 This function is not thread safe, and if it is supposed to be used in multiple threads, one should either use the thread safe version of this function,  
 [ec_printf_safe](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf_safe:-introduction-and-benchmark), or use a mutex to make sure this function is not invoked multiple times simultaneously. The difference between these two function is this one uses global variables to perform less assembly instructions during the printing process and hence, gain more speed. The thread safe version uses local variables, so, it is totally safe to call multiple instances of that function at the same time. 
 
-But on average, the thread safe function, [ec_printf_safe](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf_safe:-introduction-and-benchmark) is 5-15% slower than [ec_printf](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf:-introduction-and-benchmark). You can see the comparison [here](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf_safe:-introduction-and-benchmark).
+But on average, the thread safe function [ec_printf_safe](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf_safe:-introduction-and-benchmark) is 5-15% slower than [ec_printf](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf:-introduction-and-benchmark). You can see the comparison [here](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf_safe:-introduction-and-benchmark).
 
 # ⚙️ Parameters
 <img src="https://img.shields.io/badge/Parameter-const%20char%20%2A%20format-97328C" height="30" /><br />
