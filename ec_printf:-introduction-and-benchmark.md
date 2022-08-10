@@ -356,7 +356,7 @@ When it comes to formatting and putting arguments inside a format string, even t
 
 ```c
 NulFile = fopen("/dev/null", "w");
-fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
+   fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
 ec_fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
 ```
 
@@ -377,6 +377,12 @@ Comparison test results:
 ### Complex formatting
 
 Complex formatting and padding and having many specifiers inside the format string is the down fall of the standard printf function and it is where ec_printf function can perform 155-165% faster while delivering more functionality.
+
+```c
+NulFile = fopen("/dev/null", "w");
+   fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+ec_fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+```
 
 ```
 Comparison test results:
