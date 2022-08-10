@@ -327,26 +327,6 @@ A string
 
 <p align="center"><img src="https://quickchart.io/chart/render/zm-7040c695-de52-4291-9f30-3007f5fd51e0?f=.png" /></p>
 
-```c
-NulFile = fopen("/dev/null", "w");
-ec_printf     (NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
-ec_printf_safe(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
-```
-
-```
-Comparison test results:
-	Iterations: 15000000
-	ECLibC ec_printf:
-		Start:	Wed Aug 10 18:39:47 2022
-		Finish:	Wed Aug 10 18:39:50 2022
-		Elapsed time: 3784767[us]
-	ECLibC ec_printf_safe:
-		Start:	Wed Aug 10 18:39:50 2022
-		Finish:	Wed Aug 10 18:39:55 2022
-		Elapsed time: 4324475[us]
-	ECLibC ec_printf is 114.2600059660% faster than ECLibC ec_printf_safe.
-```
-
 ## 📄 ec_printf_safe VS printf
 
 The function "ec_performance_compare" from <ec/benchmark/compare.h> has been used to compare the performance "ec_printf_safe" VS the standard "printf" functions. 15,000,000 iterations is used for each benchmark.
