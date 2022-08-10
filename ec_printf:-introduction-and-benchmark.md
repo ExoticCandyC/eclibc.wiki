@@ -1,6 +1,6 @@
 # Function: ec_printf
 <img src="https://img.shields.io/badge/Header-%3Cec%2Fio.h%3E-blueviolet" height="30" /><br />
-<img src="https://img.shields.io/badge/Syntax-void%20ec_printf%28const%20char%20%2A%20format%2C%20...%29%3B-26A269" height="30" /><br />
+<img src="https://img.shields.io/badge/Syntax-void%20ec__printf%28const%20char%20%2A%20format%2C%20...%29%3B-26A269" height="30" /><br />
 <img src="https://img.shields.io/badge/Brief%E3%85%A4-Print%20formatted%20data%20to%20the%20standard%20output.-5E5086" height="30" /><br />
 
 Writes the string pointed by format to the standard output. If format includes format specifiers (sub-sequences beginning with `%`), the additional arguments following format are formatted and inserted in the resulting string replacing their respective specifiers.
