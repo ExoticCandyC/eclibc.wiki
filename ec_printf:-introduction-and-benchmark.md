@@ -10,7 +10,7 @@ The main difference between ec_printf and the standard printf is the addition of
 To use eclibc additional formats, the format should be a sub-sequence beginning with `%!`
 
 # ⚙️ Parameters
-<img src="https://img.shields.io/badge/Parameter-format-97328C" height="30" /><br />
+<img src="https://img.shields.io/badge/Parameter-const%20char%20%2A%20format-97328C" height="30" /><br />
 
 A string that contains the text to be written to the standard output.<br />
 It can optionally contain embedded format specifiers that are replaced by the values specified in subsequent additional arguments and formatted as requested.<br />
