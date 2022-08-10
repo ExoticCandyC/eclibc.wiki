@@ -339,8 +339,8 @@ As you can see, the only downfall of ec_printf compared to the standard printf i
 
 ```c
 NulFile = fopen("/dev/null", "w");
-   fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
-ec_fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+       fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+ec_printf_safe(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
 ```
 
 ```
@@ -363,8 +363,8 @@ When it comes to formatting and putting arguments inside a format string, even t
 
 ```c
 NulFile = fopen("/dev/null", "w");
-   fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
-ec_fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
+       fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
+ec_printf_safe(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
 ```
 
 ```
@@ -387,20 +387,20 @@ Complex formatting and padding and having many specifiers inside the format stri
 
 ```c
 NulFile = fopen("/dev/null", "w");
-   fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
-ec_fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+       fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+ec_printf_safe(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
 ```
 
 ```
 Comparison test results:
 	Iterations: 15000000
 	GLibC printf:
-		Start:	Tue Aug  9 23:02:00 2022
-		Finish:	Tue Aug  9 23:02:05 2022
-		Elapsed time: 5053090[us]
-	ECLibC ec_printf:
-		Start:	Tue Aug  9 23:02:05 2022
-		Finish:	Tue Aug  9 23:02:08 2022
-		Elapsed time: 3188594[us]
-	ECLibC ec_printf is 158.4739229893% faster than GLibC printf.
+		Start:	Wed Aug 10 17:30:16 2022
+		Finish:	Wed Aug 10 17:30:23 2022
+		Elapsed time: 7239395[us]
+	ECLibC ec_printf_safe:
+		Start:	Wed Aug 10 17:30:23 2022
+		Finish:	Wed Aug 10 17:30:29 2022
+		Elapsed time: 5438835[us]
+	ECLibC ec_printf_safe is 133.1056191261% faster than GLibC printf.
 ```
