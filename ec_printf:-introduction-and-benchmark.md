@@ -10,7 +10,9 @@ The main difference between ec_printf and the standard printf is the addition of
 To use eclibc additional formats, the format should be a sub-sequence beginning with `%!`
 
 # ⚠️ Warning
-This function is not thread safe, and if it is supposed to be used in multiple threads, one should either use the thread safe version of this function, or use a mutex to make sure this function is not invoked multiple times simultaneously.
+This function is not thread safe, and if it is supposed to be used in multiple threads, one should either use the thread safe version of this function,  ec_printf_safe, or use a mutex to make sure this function is not invoked multiple times simultaneously. The difference between these two function is this one uses global variables to perform less assembly instructions during the printing process and hence, gain more speed. The thread safe version uses local variables, so, it is totally safe to call multiple instances of that function at the same time. 
+
+But on average, the thread safe function, ec_printf_safe is 4-9% slower than ec_printf.
 
 # ⚙️ Parameters
 <img src="https://img.shields.io/badge/Parameter-const%20char%20%2A%20format-97328C" height="30" /><br />
