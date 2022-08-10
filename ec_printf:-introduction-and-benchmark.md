@@ -303,7 +303,6 @@ int main()
     ec_printf ("Preceding with zeros: %010d \n", 1977);
     ec_printf ("Some different radices: %d %x %o %x %o \n", 100, 100, 100, 100, 100);
     ec_printf ("floats: %4.2f %+.0e %E \n", 3.1416, 3.1416, 3.1416);
-    ec_printf ("Width trick: %*d \n", 5, 10);
     ec_printf ("%s \n", "A string");
     return 0;
 }
@@ -317,7 +316,6 @@ Preceding with blanks:       1977
 Preceding with zeros:       1977 
 Some different radices: 100 64 144 64 144 
 floats: 3.14 3.0 3.141599 
-Width trick: d 
 A string
 ```
 
