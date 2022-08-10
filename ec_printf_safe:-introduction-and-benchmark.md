@@ -324,13 +324,19 @@ A string
 # ⏱️ Benchmark
 The function "ec_performance_compare" from <ec/benchmark/compare.h> has been used to compare the performance "ec_printf" VS the standard "printf" functions. 15,000,000 iterations is used for each benchmark.
 
-<p align="center"><img src="https://quickchart.io/chart?backgroundColor=rgb(200,200,200)&c=%7B%0A%20%20type%3A%20%27radar%27%2C%0A%20%20%20%20backgroundColor%3A%20%27rgba(255%2C%2099%2C%20132%2C%200.2)%27%2C%0A%20%20data%3A%20%7B%0A%20%20%20%20labels%3A%20%5B%0A%20%20%20%20%20%20%5B%27Constant%20strings%27%2C%20%27no%20formatting%27%5D%2C%0A%20%20%20%20%20%20%27Floating%20Point%27%2C%0A%20%20%20%20%20%20%27Complex%20formatting%27%2C%0A%20%20%20%20%5D%2C%0A%20%20%20%20datasets%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27eclibc%20-%20ec_printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(233%2C%2017%2C%20213%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(233%2C%2017%2C%20213)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(199%2C%2019%2C%20149)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B2.261111%2C%202.909315%2C%203.188594%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27glibc%20-%20printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(54%2C%20162%2C%20235%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B0.975450%2C%204.369055%2C%205.053090%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%5D%2C%0A%20%20%7D%2C%0A%20%20options%3A%20%7B%0A%20%20%20%20title%3A%20%7B%0A%20%20%20%20%20%20display%3A%20true%2C%0A%20%20%20%20%20%20text%3A%20%5B%2715%2C000%2C000%20iterations%27%2C%20%27Unit%3A%20Seconds%20-%20Less%20is%20better%27%5D%2C%0A%20%20%20%20%7D%2C%0A%20%20%7D%2C%0A%7D%0A" /></p>
+<p align="center"><img src="https://quickchart.io/chart?backgroundColor=rgb(213,213,213)&c=%7B%0A%20%20type%3A%20%27radar%27%2C%0A%20%20data%3A%20%7B%0A%20%20%20%20labels%3A%20%5B%0A%20%20%20%20%20%20%5B%27Constant%20strings%27%2C%20%27no%20formatting%27%5D%2C%0A%20%20%20%20%20%20%27Floating%20Point%27%2C%0A%20%20%20%20%20%20%27Complex%20formatting%27%2C%0A%20%20%20%20%5D%2C%0A%20%20%20%20datasets%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27ECLibC%20ec_printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(192%2C%2018%2C%20213%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(192%2C%2018%2C%20213)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(230%2C%2018%2C%20255)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B2.26%2C%203.6%2C%203.1%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27GLibC%20printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(54%2C%20162%2C%20235%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B0.97%2C%208.9%2C%205.0%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%5D%2C%0A%20%20%7D%2C%0A%20%20options%3A%20%7B%0A%20%20%20%20title%3A%20%7B%0A%20%20%20%20%20%20display%3A%20true%2C%0A%20%20%20%20%20%20text%3A%20%5B%2715%2C000%2C000%20iterations%27%2C%20%27Unit%3A%20Seconds%20-%20Less%20is%20better%27%5D%2C%0A%20%20%20%20%7D%2C%0A%20%20%7D%2C%0A%7D%0A" /></p>
 
 ## 📄 Comparison log output
 
 ### Constant strings - no formatting
 
 As you can see, the only downfall of ec_printf compared to the standard printf is printing constant strings, in which, the standard printf function performs more than 2x faster.
+
+```c
+NulFile = fopen("/dev/null", "w");
+   fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+ec_fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+```
 
 ```
 Comparison test results:
@@ -348,25 +354,37 @@ Comparison test results:
 
 ### Floating Point formatting 
 
-When it comes to formatting and putting arguments inside a format string, even though ec_printf is considering WAY more variables than the standard printf function, ec_printf works 50-60% faster than the standard printf function.
+When it comes to formatting and putting arguments inside a format string, even though ec_printf is considering WAY more variables than the standard printf function, ec_printf works 2.4-2.7x faster than the standard printf function.
+
+```c
+NulFile = fopen("/dev/null", "w");
+   fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
+ec_fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
+```
 
 ```
 Comparison test results:
-	Iterations: 15000000
+    Iterations: 15000000
 	GLibC printf:
-		Start:	Tue Aug  9 23:04:34 2022
-		Finish:	Tue Aug  9 23:04:39 2022
-		Elapsed time: 4369055[us]
+		Start:	Wed Aug 10 17:36:07 2022
+		Finish:	Wed Aug 10 17:36:16 2022
+		Elapsed time: 8952455[us]
 	ECLibC ec_printf:
-		Start:	Tue Aug  9 23:04:39 2022
-		Finish:	Tue Aug  9 23:04:42 2022
-		Elapsed time: 2909315[us]
-	ECLibC ec_printf is 150.1746974803% faster than GLibC printf.
+		Start:	Wed Aug 10 17:36:16 2022
+		Finish:	Wed Aug 10 17:36:19 2022
+		Elapsed time: 3605055[us]
+	ECLibC ec_printf is 248.3306079934% faster than GLibC printf.
 ```
 
 ### Complex formatting
 
-Complex formatting and padding and having many specifiers inside the format string is the down fall of the standard printf function and it is where ec_printf function can perform 155-165% faster while delivering more functionality.
+Complex formatting and padding and having many specifiers inside the format string is the down fall of the standard printf function and it is where ec_printf function can perform 1.5-1.6x faster while delivering more functionality.
+
+```c
+NulFile = fopen("/dev/null", "w");
+   fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+ec_fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+```
 
 ```
 Comparison test results:
