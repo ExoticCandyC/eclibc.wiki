@@ -322,11 +322,16 @@ A string
 ```
 
 # ⏱️ Benchmark
-The function "ec_performance_compare" from <ec/benchmark/compare.h> has been used to compare the performance "ec_printf" VS the standard "printf" functions. 15,000,000 iterations is used for each benchmark.
+
+## 📄 ec_printf_safe VS ec_printf
+
+## 📄 ec_printf_safe VS printf
+
+The function "ec_performance_compare" from <ec/benchmark/compare.h> has been used to compare the performance "ec_printf_safe" VS the standard "printf" functions. 15,000,000 iterations is used for each benchmark.
 
 <p align="center"><img src="https://quickchart.io/chart?backgroundColor=rgb(213,213,213)&c=%7B%0A%20%20type%3A%20%27radar%27%2C%0A%20%20data%3A%20%7B%0A%20%20%20%20labels%3A%20%5B%0A%20%20%20%20%20%20%5B%27Constant%20strings%27%2C%20%27no%20formatting%27%5D%2C%0A%20%20%20%20%20%20%27Floating%20Point%27%2C%0A%20%20%20%20%20%20%27Complex%20formatting%27%2C%0A%20%20%20%20%5D%2C%0A%20%20%20%20datasets%3A%20%5B%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27ECLibC%20ec_printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(192%2C%2018%2C%20213%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(192%2C%2018%2C%20213)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(230%2C%2018%2C%20255)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B2.26%2C%203.6%2C%203.1%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%20%20%7B%0A%20%20%20%20%20%20%20%20label%3A%20%27GLibC%20printf%27%2C%0A%20%20%20%20%20%20%20%20backgroundColor%3A%20%27rgba(54%2C%20162%2C%20235%2C%200.2)%27%2C%0A%20%20%20%20%20%20%20%20borderColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20pointBackgroundColor%3A%20%27rgb(54%2C%20162%2C%20235)%27%2C%0A%20%20%20%20%20%20%20%20data%3A%20%5B0.97%2C%208.9%2C%205.0%5D%2C%0A%20%20%20%20%20%20%7D%2C%0A%20%20%20%20%5D%2C%0A%20%20%7D%2C%0A%20%20options%3A%20%7B%0A%20%20%20%20title%3A%20%7B%0A%20%20%20%20%20%20display%3A%20true%2C%0A%20%20%20%20%20%20text%3A%20%5B%2715%2C000%2C000%20iterations%27%2C%20%27Unit%3A%20Seconds%20-%20Less%20is%20better%27%5D%2C%0A%20%20%20%20%7D%2C%0A%20%20%7D%2C%0A%7D%0A" /></p>
 
-## 📄 Comparison log output
+### 📄 Comparison log output
 
 ### Constant strings - no formatting
 
