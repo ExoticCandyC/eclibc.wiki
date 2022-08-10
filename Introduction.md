@@ -1,3 +1,5 @@
+![alt text](https://raw.githubusercontent.com/ExoticCandyC/eclibc/master/media/banner.png)
+
 # What is the ECC project?
 
 ECC project is a collection of softwares, libraries and APIs aimed at making efficient, customizable and fast programs written in C language. ECC project is not aimed at any single target architecture and these tools can be used on any target that supports standard C. The core heart of the ECC project is it's own standard C library, called **eclibc**.
