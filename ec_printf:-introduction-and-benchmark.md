@@ -358,7 +358,7 @@ Comparison test results:
 
 ### Floating Point formatting 
 
-When it comes to formatting and putting arguments inside a format string, even though ec_printf is considering WAY more variables than the standard printf function, ec_printf works 50-60% faster than the standard printf function.
+When it comes to formatting and putting arguments inside a format string, even though ec_printf is considering WAY more variables than the standard printf function, ec_printf works 2.4-2.7x faster than the standard printf function.
 
 ```c
 NulFile = fopen("/dev/null", "w");
@@ -382,7 +382,7 @@ Comparison test results:
 
 ### Complex formatting
 
-Complex formatting and padding and having many specifiers inside the format string is the down fall of the standard printf function and it is where ec_printf function can perform 155-165% faster while delivering more functionality.
+Complex formatting and padding and having many specifiers inside the format string is the down fall of the standard printf function and it is where ec_printf function can perform 1.5-1.6x faster while delivering more functionality.
 
 ```c
 NulFile = fopen("/dev/null", "w");
