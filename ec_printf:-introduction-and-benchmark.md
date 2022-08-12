@@ -364,31 +364,31 @@ Comparison test results:
 
 ### Floating Point formatting 
 
-When it comes to formatting and putting arguments inside a format string, even though ec_printf is considering WAY more variables than the standard printf function, ec_printf works 2.4-2.7x faster than the standard printf function.
+Using highly optimized algorithms, `ec_printf` performs 2.77x faster when it comes to floating point formatting.
 
 ```c
 NulFile = fopen("/dev/null", "w");
-   fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
-ec_fprintf(NulFile, "Hello! This is a %s with some %.6f double and some %.1f float and some other %.1f float numbers.\r\n", "string", 13.45, 16.F, 12.F);
+   fprintf(NulFile, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
+ec_fprintf(NulFile, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
 ```
 
 ```
 Comparison test results:
-    Iterations: 15000000
-	GLibC printf:
-		Start:	Wed Aug 10 17:36:07 2022
-		Finish:	Wed Aug 10 17:36:16 2022
-		Elapsed time: 8952455[us]
-	ECLibC ec_printf:
-		Start:	Wed Aug 10 17:36:16 2022
-		Finish:	Wed Aug 10 17:36:19 2022
-		Elapsed time: 3605055[us]
-	ECLibC ec_printf is 248.3306079934% faster than GLibC printf.
+    Iterations: 50,000,000
+    "glibc printf":
+        Start:	Fri Aug 12 16:27:34 2022
+        Finish:	Fri Aug 12 16:28:08 2022
+        Elapsed time: 34,031,464[us]
+    "eclibc ec_printf":
+        Start:	Fri Aug 12 16:28:08 2022
+        Finish:	Fri Aug 12 16:28:20 2022
+        Elapsed time: 12,267,133[us]
+    "eclibc ec_printf" is 177.4198665654% aka 2.77x faster than "glibc printf".
 ```
 
 ### Complex formatting
 
-Complex formatting and padding and having many specifiers inside the format string is the down fall of the standard printf function and it is where ec_printf function can perform 1.5-1.6x faster while delivering more functionality.
+As you can see, on an average formatting task, `ec_printf` performs 25-30% faster than `printf`.
 
 ```c
 NulFile = fopen("/dev/null", "w");
@@ -398,14 +398,43 @@ ec_fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some 
 
 ```
 Comparison test results:
-	Iterations: 15000000
-	GLibC printf:
-		Start:	Tue Aug  9 23:02:00 2022
-		Finish:	Tue Aug  9 23:02:05 2022
-		Elapsed time: 5053090[us]
-	ECLibC ec_printf:
-		Start:	Tue Aug  9 23:02:05 2022
-		Finish:	Tue Aug  9 23:02:08 2022
-		Elapsed time: 3188594[us]
-	ECLibC ec_printf is 158.4739229893% faster than GLibC printf.
+    Iterations: 50,000,000
+    "glibc printf":
+        Start:	Fri Aug 12 16:20:58 2022
+        Finish:	Fri Aug 12 16:21:22 2022
+        Elapsed time: 24,174,984[us]
+    "eclibc ec_printf":
+        Start:	Fri Aug 12 16:21:22 2022
+        Finish:	Fri Aug 12 16:21:42 2022
+        Elapsed time: 19,504,381[us]
+    "eclibc ec_printf" is 23.9464302917% aka 1.23x faster than "glibc printf".
+```
+
+### All three tests at the same time
+
+This test is a good way to do the comparison on an average basis.
+
+```c
+NulFile = fopen("/dev/null", "w");
+   fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+   fprintf(NulFile, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
+   fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+
+ec_fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+ec_fprintf(NulFile, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
+ec_fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+```
+
+```
+Comparison test results:
+    Iterations: 100,000,000
+    "glibc printf":
+        Start:	Fri Aug 12 16:53:54 2022
+        Finish:	Fri Aug 12 16:55:53 2022
+        Elapsed time: 119,664,859[us]
+    "eclibc ec_printf":
+        Start:	Fri Aug 12 16:55:53 2022
+        Finish:	Fri Aug 12 16:57:01 2022
+        Elapsed time: 67,217,749[us]
+    "eclibc ec_printf" is 78.0256863407% aka 1.78x faster than "glibc printf".
 ```
