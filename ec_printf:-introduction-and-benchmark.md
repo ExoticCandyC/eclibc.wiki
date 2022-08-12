@@ -326,7 +326,11 @@ A string
 ```
 
 # ⏱️ Benchmark
-The function "ec_performance_compare" from <ec/benchmark/compare.h> has been used to compare the performance "ec_printf" VS the standard "printf" functions. 15,000,000 iterations is used for each benchmark.
+The function "ec_performance_compare" from <ec/benchmark/compare.h> has been used to compare the performance of "ec_printf" against the standard "printf" function. The test is comprised of 4 parts.<br />
+1. Constant string printing: The compiler removes the printf call and directly prints the constant string on the chosen buffer.<br />
+2. Floating point printing: Printing floating points and floating point calculations in general are one of the slowest tasks.<br />
+3. Complex format printing: Mixing different specifier formats to get the average performance.<br />
+4. All three tests at the same time together.
 
 <p align="center"><img src="https://quickchart.io/chart/render/zm-e0a1167f-5307-4e65-bbff-56a5239e2119?f=.png" /></p>
 
@@ -334,7 +338,7 @@ The function "ec_performance_compare" from <ec/benchmark/compare.h> has been use
 
 ### Constant strings - no formatting
 
-As you can see, the only downfall of ec_printf compared to the standard printf is printing constant strings, in which, the standard printf function performs more than 2x faster.
+Even though the compiler is eliminating the `printf` call and using the `puts` function to directly print the constant strings with no calculations whatsoever, the function `ec_printf` with all it's calculations and considerations is performing **barely** 6% slower.
 
 ```c
 NulFile = fopen("/dev/null", "w");
@@ -344,16 +348,16 @@ ec_fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 
 
 ```
 Comparison test results:
-	Iterations: 15000000
-	GLibC printf:
-		Start:	Tue Aug  9 23:03:33 2022
-		Finish:	Tue Aug  9 23:03:34 2022
-		Elapsed time: 975450[us]
-	ECLibC ec_printf:
-		Start:	Tue Aug  9 23:03:34 2022
-		Finish:	Tue Aug  9 23:03:36 2022
-		Elapsed time: 2261111[us]
-	GLibC printf is 231.8018350505% faster than ECLibC ec_printf.
+    Iterations: 1,000,000,000
+    "glibc printf":
+        Start:	Fri Aug 12 16:30:30 2022
+        Finish:	Fri Aug 12 16:30:50 2022
+        Elapsed time: 19,121,443[us]
+    "eclibc ec_printf":
+        Start:	Fri Aug 12 16:30:50 2022
+        Finish:	Fri Aug 12 16:31:10 2022
+        Elapsed time: 20,317,254[us]
+    "glibc printf" is 6.2537696554% aka 1.06x faster than "eclibc ec_printf".
 ```
 
 ### Floating Point formatting 
