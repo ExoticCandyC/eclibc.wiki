@@ -9,12 +9,6 @@ The main difference between ec_printf and the standard printf is the addition of
 
 To use eclibc additional formats, the format should be a sub-sequence beginning with `%!`
 
-# ⚠️ Warning
-This function is not thread safe, and if it is supposed to be used in multiple threads, one should either use the thread safe version of this function,  
-[ec_printf_safe](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf_safe:-introduction-and-benchmark), or use a mutex to make sure this function is not invoked multiple times simultaneously. The difference between these two function is this one uses global variables to perform less assembly instructions during the printing process and hence, gain more speed. The thread safe version uses local variables, so, it is totally safe to call multiple instances of that function at the same time. 
-
-But on average, the thread safe function [ec_printf_safe](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf_safe:-introduction-and-benchmark) is 5-15% slower than [ec_printf](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf:-introduction-and-benchmark). You can see the comparison [here](https://github.com/ExoticCandyC/eclibc/wiki/ec_printf_safe:-introduction-and-benchmark).
-
 # ⚙️ Parameters
 <img src="https://img.shields.io/badge/Parameter-const%20char%20%2A%20format-97328C" height="30" /><br />
 
@@ -264,12 +258,12 @@ The only specifier in this function that doesn't act like the way it does in pri
     <th> I </th>
     <th align="left"> ec_ipv6_t </th>
     <th align="left">Prints the given IPv6 address</th>
-    <th>2001:0db8:85a3:0000:0000:8a2e:0370:7334</th>
+    <th>2001:db8:85a3:0:0:8a2e:370:7334</th>
   </tr>
   <tr>
     <th>Alternate</th>
     <th colspan="2">Uppercase letters</th>
-    <th>2001:0DB8:85A3:0000:0000:8A2E:0370:7334</th>
+    <th>2001:DB8:85A3:0:0:8A2E:370:7334</th>
   </tr>
   <tr>
     <th> m </th>
