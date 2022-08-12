@@ -272,14 +272,14 @@ The only specifier in this function that doesn't act like the way it does in pri
     <th>00:00:5e:00:53:af</th>
   </tr>
   <tr>
-    <th>Alternate</th>
-    <th colspan="3">Gets a uint64_t value as the MAC address.</th>
-  </tr>
-  <tr>
     <th> C or c </th>
     <th align="left"> ec_mac_t </th>
     <th align="left">Prints the given MAC address in CISCO®™ form</th>
     <th>0123.4567.89ab</th>
+  </tr>
+  <tr>
+    <th>Alternate</th>
+    <th colspan="3">Gets a uint64_t value as the MAC address.</th>
   </tr>
 </table>
 
