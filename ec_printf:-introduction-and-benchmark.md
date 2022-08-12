@@ -340,6 +340,8 @@ The function "ec_performance_compare" from <ec/benchmark/compare.h> has been use
 
 Even though the compiler is eliminating the `printf` call and using the `puts` function to directly print the constant strings with no calculations whatsoever, the function `ec_printf` with all it's calculations and considerations is performing **barely** 6% slower.
 
+To get the most accurate results, one billion iterations has been used.
+
 ```c
 NulFile = fopen("/dev/null", "w");
    fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
