@@ -266,21 +266,20 @@ The only specifier in this function that doesn't act like the way it does in pri
     <th>2001:DB8:85A3:0:0:8A2E:370:7334</th>
   </tr>
   <tr>
-    <th> m </th>
+    <th> M or m </th>
     <th align="left"> ec_mac_t </th>
     <th align="left">Prints the given MAC address</th>
     <th>00:00:5e:00:53:af</th>
   </tr>
   <tr>
-    <th> M </th>
+    <th>Alternate</th>
+    <th colspan="3">Gets a uint64_t value as the MAC address.</th>
+  </tr>
+  <tr>
+    <th> C or c </th>
     <th align="left"> ec_mac_t </th>
     <th align="left">Prints the given MAC address in CISCO®™ form</th>
     <th>0123.4567.89ab</th>
-  </tr>
-  <tr>
-    <th>Alternate</th>
-    <th colspan="2">Uppercase letters</th>
-    <th>00:00:5E:00:53:AF</th>
   </tr>
 </table>
 
