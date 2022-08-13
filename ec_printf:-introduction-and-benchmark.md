@@ -331,7 +331,7 @@ The function "ec_performance_compare" from <ec/benchmark/compare.h> has been use
 
 ### Constant strings - no formatting
 
-Even though glibc `printf` has the courtesy of getting replaced by `puts` during the compile time, eclibc `ec_printf` does the optimization using pre-processor macros, to a point that it performs slightly faster than glibc `printf` since it will replace the calls inline and produces less assembly instructions.
+Even though glibc `printf` has the courtesy of getting replaced by `puts` during the compile time, eclibc `ec_printf` does the optimization using pre-processor macros, to a point that it performs slightly faster than glibc `printf` since it will replace the calls inline and produces less assembly instructions. (but the time difference is totally negligible) 
 
 To get the most accurate results, one billion iterations has been used.
 
@@ -352,7 +352,7 @@ Comparison test results:
 		Start:	Sat Aug 13 13:28:02 2022
 		Finish:	Sat Aug 13 13:28:21 2022
 		Elapsed time: 18,754,600[us]
-	"eclibc ec_printf" is 0.0282170774% aka 1.03x faster than "glibc printf".
+	"eclibc ec_printf" is 0.0282170774% aka 1.00x faster than "glibc printf".
 ```
 
 ### Floating Point formatting 
