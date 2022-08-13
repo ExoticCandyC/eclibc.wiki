@@ -331,7 +331,7 @@ The function "ec_performance_compare" from <ec/benchmark/compare.h> has been use
 
 ### Constant strings - no formatting
 
-Even though the compiler is eliminating the `printf` call and using the `puts` function to directly print the constant strings with no calculations whatsoever, the function `ec_printf` with all it's calculations and considerations is performing **barely** 6% slower.
+Even though glibc `printf` has the courtesy of getting replaced by `puts` during the compile time, eclibc `ec_printf` does the optimization using pre-processor macros, to a point that it performs slightly faster than glibc `printf` since it will replace the calls inline and produces less assembly instructions.
 
 To get the most accurate results, one billion iterations has been used.
 
@@ -343,16 +343,16 @@ ec_fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 
 
 ```
 Comparison test results:
-    Iterations: 1,000,000,000
-    "glibc printf":
-        Start:	Fri Aug 12 16:30:30 2022
-        Finish:	Fri Aug 12 16:30:50 2022
-        Elapsed time: 19,121,443[us]
-    "eclibc ec_printf":
-        Start:	Fri Aug 12 16:30:50 2022
-        Finish:	Fri Aug 12 16:31:10 2022
-        Elapsed time: 20,317,254[us]
-    "glibc printf" is 6.2537696554% aka 1.06x faster than "eclibc ec_printf".
+	Iterations: 1,000,000,000
+	"glibc printf":
+		Start:	Sat Aug 13 13:27:44 2022
+		Finish:	Sat Aug 13 13:28:02 2022
+		Elapsed time: 18,759,892[us]
+	"eclibc ec_printf":
+		Start:	Sat Aug 13 13:28:02 2022
+		Finish:	Sat Aug 13 13:28:21 2022
+		Elapsed time: 18,754,600[us]
+	"eclibc ec_printf" is 0.0282170774% aka 1.03x faster than "glibc printf".
 ```
 
 ### Floating Point formatting 
