@@ -118,19 +118,19 @@ ec_sprintf(temp, "Hello! This is a string with some %.6f double and some %.5f fl
 
 ```
 Comparison test results:
-    Iterations: 50,000,000
+    Iterations: 100,000,000
         "glibc_sprintf" statistics:
-            Start:     Mon Aug 15 17:14:49 2022
-            Finish:    Mon Aug 15 17:15:24 2022
-            Elapsed:   35,062,836[us]
+            Start:     Mon Aug 15 17:27:50 2022
+            Finish:    Mon Aug 15 17:29:00 2022
+            Elapsed:   70,272,716[us]
         "eclibc_ec_sprintf" statistics:
-            Start:     Mon Aug 15 17:15:24 2022
-            Finish:    Mon Aug 15 17:15:35 2022
-            Elapsed:   11,500,015[us]
+            Start:     Mon Aug 15 17:29:00 2022
+            Finish:    Mon Aug 15 17:29:23 2022
+            Elapsed:   22,452,131[us]
 
 Benchmark graph:
     Speed percentile - higher is better:
-        glibc_sprintf        >  32.79% [######           ]
+        glibc_sprintf        >  31.94% [######           ]
         eclibc_ec_sprintf    > 100.00% [#################]
 ```
 
