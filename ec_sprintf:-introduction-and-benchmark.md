@@ -82,23 +82,28 @@ Even though glibc `printf` has the courtesy of getting replaced by `puts` during
 To get the most accurate results, one billion iterations has been used.
 
 ```c
-NulFile = fopen("/dev/null", "w");
-   fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
-ec_fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+char temp[1024];
+   sprintf(temp, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+ec_sprintf(temp, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
 ```
 
 ```
 Comparison test results:
-	Iterations: 1,000,000,000
-	"glibc printf":
-		Start:	Sat Aug 13 13:27:44 2022
-		Finish:	Sat Aug 13 13:28:02 2022
-		Elapsed time: 18,759,892[us]
-	"eclibc ec_printf":
-		Start:	Sat Aug 13 13:28:02 2022
-		Finish:	Sat Aug 13 13:28:21 2022
-		Elapsed time: 18,754,600[us]
-	"eclibc ec_printf" is 0.0282170774% aka 1.00x faster than "glibc printf".
+    Iterations: 1,000,000,000
+        "glibc_sprintf" statistics:
+            Start:     Mon Aug 15 17:03:20 2022
+            Finish:    Mon Aug 15 17:03:25 2022
+            Elapsed:   4,566,262[us]
+        "eclibc_ec_sprintf" statistics:
+            Start:     Mon Aug 15 17:03:25 2022
+            Finish:    Mon Aug 15 17:03:29 2022
+            Elapsed:   4,552,872[us]
+
+Benchmark graph:
+    Speed percentile - higher is better:
+        glibc_sprintf        >  99.70% [################ ]
+        eclibc_ec_sprintf    > 100.00% [#################]
+
 ```
 
 ### Floating Point formatting 
@@ -106,9 +111,9 @@ Comparison test results:
 Using highly optimized algorithms, `ec_printf` performs 2.77x faster when it comes to floating point formatting.
 
 ```c
-NulFile = fopen("/dev/null", "w");
-   fprintf(NulFile, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
-ec_fprintf(NulFile, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
+char temp[1024];
+   sprintf(temp, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
+ec_sprintf(temp, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
 ```
 
 ```
@@ -130,9 +135,9 @@ Comparison test results:
 As you can see, on an average formatting task, `ec_printf` performs 25-30% faster than `printf`.
 
 ```c
-NulFile = fopen("/dev/null", "w");
-   fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
-ec_fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+char temp[1024];
+   sprintf(temp, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+ec_sprintf(temp, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
 ```
 
 ```
@@ -154,14 +159,14 @@ Comparison test results:
 This test is a good way to do the comparison on an average basis.
 
 ```c
-NulFile = fopen("/dev/null", "w");
-   fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
-   fprintf(NulFile, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
-   fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+char temp[1024];
+   sprintf(temp, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+   sprintf(temp, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
+   sprintf(temp, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
 
-ec_fprintf(NulFile, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
-ec_fprintf(NulFile, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
-ec_fprintf(NulFile, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
+ec_sprintf(temp, "Hello! This is a string with some 13.45 double and some 16 int and some 12 unsigned numbers.\r\n");
+ec_sprintf(temp, "Hello! This is a string with some %.6f double and some %.5f float and some other %.10f float numbers.\r\n", 13.45, 16.F, 12.F);
+ec_sprintf(temp, "Hello! This is a %20.20s with some %13.13f double and some %20.20d int and some %20.20u unsigned numbers.\r\n", "string", 13.45, 16, 12);
 ```
 
 ```
