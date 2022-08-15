@@ -5,6 +5,10 @@
 
 Writes the string pointed by format into the given string. If format includes format specifiers (sub-sequences beginning with `%`), the additional arguments following format are formatted and inserted in the resulting string replacing their respective specifiers.
 
+The size of the buffer should be large enough to contain the entire resulting string.
+
+A terminating null character is automatically appended after the content.
+
 The main difference between ec_sprintf and the standard sprintf is the addition of new formats and the possibility of adding new formats on all platforms and all compilers, not just GNU GCC compiler.
 
 To use eclibc additional formats, the format should be a sub-sequence beginning with `%!`
