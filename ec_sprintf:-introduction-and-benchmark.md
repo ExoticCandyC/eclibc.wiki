@@ -33,6 +33,8 @@ To use additional formats introduced in eclibc, you should follow this prototype
 
 The only specifier in this function that doesn't act like the way it does in sprintf is printing a double value in it's scientific form. It will be added in future releases.
 
+To see a comprehensive list of formats with examples, please check [ec_printf](https://github.com/ExoticCandyC/eclibc/wiki/ec_sprintf:-introduction-and-benchmark) wiki page.
+
 # ↩️ Return Value
 Unlike the standard C printf function, this function has no return values. The calculation of the return value is eliminated in favor of speed.
 
