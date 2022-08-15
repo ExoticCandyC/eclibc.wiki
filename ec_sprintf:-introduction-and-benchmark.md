@@ -71,7 +71,7 @@ The function "ec_performance_compare" from <ec/benchmark/compare.h> has been use
 3. Complex format printing: Mixing different specifier formats to get the average performance.<br />
 4. All three tests at the same time together.
 
-<p align="center"><img src="https://quickchart.io/chart/render/zm-e0a80b46-c72e-42ce-a222-60f406ffb039?f=.png" /></p>
+<p align="center"><img src="https://quickchart.io/chart/render/zm-9b2971e5-1685-4b48-a57c-a95fd9f21f07?f=.png" /></p>
 
 ## 📄 Comparison log output
 
