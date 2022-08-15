@@ -77,7 +77,7 @@ The function "ec_performance_compare" from <ec/benchmark/compare.h> has been use
 
 ### Constant strings - no formatting
 
-Even though glibc `printf` has the courtesy of getting replaced by `puts` during the compile time, eclibc `ec_printf` does the optimization using pre-processor macros, to a point that it performs slightly faster than glibc `printf` since it will replace the calls inline and produces less assembly instructions. (but the time difference is totally negligible) 
+Even though glibc `sprintf` has the courtesy of getting replaced by `strcpy` during the compile time, eclibc `ec_sprintf` does the optimization using pre-processor macros, to a point that it performs slightly faster than glibc `sprintf` since it will replace the calls inline and produces less assembly instructions. (but the time difference is totally negligible) 
 
 To get the most accurate results, one billion iterations has been used.
 
@@ -108,7 +108,7 @@ Benchmark graph:
 
 ### Floating Point formatting 
 
-Using highly optimized algorithms, `ec_printf` performs 2.77x faster when it comes to floating point formatting.
+Using highly optimized algorithms, `ec_sprintf` performs more than 3x faster when it comes to floating point formatting.
 
 ```c
 char temp[1024];
@@ -136,7 +136,7 @@ Benchmark graph:
 
 ### Complex formatting
 
-As you can see, on an average formatting task, `ec_printf` performs 25-30% faster than `printf`.
+As you can see, on an average formatting task, `ec_sprintf` performs 25-30% faster than `sprintf`.
 
 ```c
 char temp[1024];
@@ -164,7 +164,7 @@ Benchmark graph:
 
 ### All three tests at the same time
 
-This test is a good way to do the comparison on an average basis.
+This test is a good way to do the comparison on an average basis. As the results show, on an average basis, `ec_sprintf` is nearly 2x faster than `sprintf`.
 
 ```c
 char temp[1024];
