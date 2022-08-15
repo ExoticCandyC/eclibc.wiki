@@ -1,13 +1,15 @@
 # Function: ec_sprintf
-<img src="https://img.shields.io/badge/Header-%3Cec%2Fstring.h%3E-blueviolet" height="30" /><br />
-<img src="https://img.shields.io/badge/Syntax-void%20ec__printf%28const%20char%20%2A%20format%2C%20...%29%3B-26A269" height="30" /><br />
-<img src="https://img.shields.io/badge/Brief%E3%85%A4-Print%20formatted%20data%20to%20the%20standard%20output.-5E5086" height="30" /><br />
+<img src="https://img.shields.io/badge/Header-%3Cec%2Fio.h%3E-blueviolet" height="30" /><br />
+<img src="https://img.shields.io/badge/Syntax-int%20ec__sprintf%28%20char%20%2A%20str%2C%20const%20char%20%2A%20format%2C%20...%20%29%3B-26A269" height="30" /><br />
+<img src="https://img.shields.io/badge/Brief%E3%85%A4-Write%20formatted%20data%20to%20string.-5E5086" height="30" /><br />
 
-Writes the string pointed by format to the standard output. If format includes format specifiers (sub-sequences beginning with `%`), the additional arguments following format are formatted and inserted in the resulting string replacing their respective specifiers.
+Writes the string pointed by format into the given string. If format includes format specifiers (sub-sequences beginning with `%`), the additional arguments following format are formatted and inserted in the resulting string replacing their respective specifiers.
 
-The main difference between ec_printf and the standard printf is the addition of new formats and the possibility of adding new formats on all platforms and all compilers, not just GNU GCC compiler.
+The main difference between ec_sprintf and the standard sprintf is the addition of new formats and the possibility of adding new formats on all platforms and all compilers, not just GNU GCC compiler.
 
 To use eclibc additional formats, the format should be a sub-sequence beginning with `%!`
+
+To see a comprehensive list of formats with examples, please check [ec_printf](https://github.com/ExoticCandyC/eclibc/wiki/ec_sprintf:-introduction-and-benchmark) wiki page.
 
 # ⚙️ Parameters
 <img src="https://img.shields.io/badge/Parameter-const%20char%20%2A%20format-97328C" height="30" /><br />
