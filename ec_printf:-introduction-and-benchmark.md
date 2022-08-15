@@ -293,6 +293,8 @@ The function that returns the printed number of characters will be implemented i
 ```c
 /* ec_printf example */
 #include <ec/io.h>
+#include <ec/types.h>
+#include <ec/time.h>
 
 int main()
 {
@@ -300,9 +302,48 @@ int main()
     ec_printf ("Decimals: %d %ld\n", 1977, 650000L);
     ec_printf ("Preceding with blanks: %10d \n", 1977);
     ec_printf ("Preceding with zeros: %010d \n", 1977);
-    ec_printf ("Some different radices: %d %x %o %x %o \n", 100, 100, 100, 100, 100);
-    ec_printf ("floats: %4.2f %+.0e %E \n", 3.1416, 3.1416, 3.1416);
+    ec_printf ("Some different radices: %d %x %o\n", 100, 100, 100);
+    ec_printf ("floats: %4.2f\n", 3.1416);
+    ec_printf ("Width trick: %*d \n", 5, 10);
     ec_printf ("%s \n", "A string");
+    ec_printf ("UTF Characters: %!U\n", 0x1F36C);
+    ec_printf ("Boolean: %!B\n", true);
+    ec_printf ("IPv4: %!^i\n", 0xC0A80101);
+
+    ec_ipv6_t ipv6 =
+    {
+        .display_string.byte1 = 0x2001,
+        .display_string.byte2 = 0x0db8,
+        .display_string.byte3 = 0x85a3,
+        .display_string.byte4 = 0x0000,
+        .display_string.byte5 = 0x0000,
+        .display_string.byte6 = 0x8a2e,
+        .display_string.byte7 = 0x0370,
+        .display_string.byte8 = 0x7334
+    };
+    ec_printf ("IPv6: %!I\n", ipv6);
+
+    ec_ipv6_t ipv6_2 =
+    {{ /* Reverses order of bytes */
+        0x2001, 0x0db8, 0x85a3, 0x0000,
+        0x0000, 0x8a2e, 0x0370, 0x7334
+    }};
+    ec_printf ("IPv6: %!I\n", ipv6_2);
+
+    ec_printf ("GitHub Premium Support: %!11P\n", 18774484820);
+
+    ec_mac_t mac;
+    mac.MAC = 0xABCDE1ABCDE2;
+    ec_printf ("MAC: %!m\r\n", mac);
+    ec_printf ("MAC: %!^M\r\n", 0xABCDE1ABCDE2);
+    ec_printf ("Cisco MAC: %!c\r\n", mac);
+    ec_printf ("Cisco MAC: %!^C\r\n", 0xABCDE1ABCDE2);
+
+    struct tm _time;
+    _time.tm_hour = 13;
+    _time.tm_min = 14;
+    _time.tm_sec = 15;
+    ec_printf ("Time: %!^t\n", _time);
     return 0;
 }
 ```
@@ -313,9 +354,21 @@ Characters: a A
 Decimals: 1977 650000
 Preceding with blanks:       1977 
 Preceding with zeros:       1977 
-Some different radices: 100 64 144 64 144 
-floats: 3.14 3.0 3.141599 
-A string
+Some different radices: 100 64 144
+floats: 3.14
+Width trick:    10 
+A string 
+UTF Characters: 🍬
+Boolean: True
+IPv4: 192.168.1.1
+IPv6: 2001:db8:85a3:0:0:8a2e:370:7334
+IPv6: 7334:370:8a2e:0:0:85a3:db8:2001
+GitHub Premium Support: +18774484820
+MAC: ab:cd:e1:ab:cd:e2
+MAC: AB:CD:E1:AB:CD:E2
+Cisco MAC: abcd.e1ab.cde2
+Cisco MAC: ABCD.E1AB.CDE2
+Time: 01:14:15 PM
 ```
 
 # ⏱️ Benchmark
