@@ -146,15 +146,15 @@ ec_sprintf(temp, "Hello! This is a %20.20s with some %13.13f double and some %20
 
 ```
 Comparison test results:
-    Iterations: 100000000
+    Iterations: 100,000,000
         "glibc_sprintf" statistics:
             Start:     Mon Aug 15 17:18:07 2022
             Finish:    Mon Aug 15 17:19:06 2022
-            Elapsed:   58696533[us]
+            Elapsed:   58,696,533[us]
         "eclibc_ec_sprintf" statistics:
             Start:     Mon Aug 15 17:19:06 2022
             Finish:    Mon Aug 15 17:19:50 2022
-            Elapsed:   43971857[us]
+            Elapsed:   43,971,857[us]
 
 Benchmark graph:
     Speed percentile - higher is better:
@@ -180,13 +180,17 @@ ec_sprintf(temp, "Hello! This is a %20.20s with some %13.13f double and some %20
 ```
 Comparison test results:
     Iterations: 100,000,000
-    "glibc printf":
-        Start:	Fri Aug 12 16:53:54 2022
-        Finish:	Fri Aug 12 16:55:53 2022
-        Elapsed time: 119,664,859[us]
-    "eclibc ec_printf":
-        Start:	Fri Aug 12 16:55:53 2022
-        Finish:	Fri Aug 12 16:57:01 2022
-        Elapsed time: 67,217,749[us]
-    "eclibc ec_printf" is 78.0256863407% aka 1.78x faster than "glibc printf".
+        "glibc_sprintf" statistics:
+            Start:     Mon Aug 15 17:21:40 2022
+            Finish:    Mon Aug 15 17:23:51 2022
+            Elapsed:   131,497,064[us]
+        "eclibc_ec_sprintf" statistics:
+            Start:     Mon Aug 15 17:23:51 2022
+            Finish:    Mon Aug 15 17:24:59 2022
+            Elapsed:   67,335,132[us]
+
+Benchmark graph:
+    Speed percentile - higher is better:
+        glibc_sprintf        >  51.20% [#########        ]
+        eclibc_ec_sprintf    > 100.00% [#################]
 ```
