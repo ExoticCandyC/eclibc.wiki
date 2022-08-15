@@ -16,6 +16,10 @@ To use eclibc additional formats, the format should be a sub-sequence beginning 
 To see a comprehensive list of formats with examples, please check [ec_printf](https://github.com/ExoticCandyC/eclibc/wiki/ec_sprintf:-introduction-and-benchmark) wiki page.
 
 # ⚙️ Parameters
+<img src="https://img.shields.io/badge/Parameter-char%20%2A%20str-97328C" height="30" /><br />
+
+Pointer to a character array where the resulting string is stored. The array should be large enough to contain the resulting string.
+
 <img src="https://img.shields.io/badge/Parameter-const%20char%20%2A%20format-97328C" height="30" /><br />
 
 A string that contains the text to be written to the standard output.<br />
@@ -36,91 +40,28 @@ The only specifier in this function that doesn't act like the way it does in spr
 To see a comprehensive list of formats with examples, please check [ec_printf](https://github.com/ExoticCandyC/eclibc/wiki/ec_sprintf:-introduction-and-benchmark) wiki page.
 
 # ↩️ Return Value
-Unlike the standard C printf function, this function has no return values. The calculation of the return value is eliminated in favor of speed.
-
-The function that returns the printed number of characters will be implemented in the future releases. (It will be called ec_nprintf)
+The total number of characters written is returned. This count does not include the additional null-character automatically appended at the end of the string.
 
 # 💡 Example
 
 ```c
-/* ec_printf example */
+/* ec_sprintf example */
+#include <ec/string.h>
 #include <ec/io.h>
-#include <ec/types.h>
-#include <ec/time.h>
 
-int main()
+int main ()
 {
-    ec_printf ("Characters: %c %c \n", 'a', 65);
-    ec_printf ("Decimals: %d %ld\n", 1977, 650000L);
-    ec_printf ("Preceding with blanks: %10d \n", 1977);
-    ec_printf ("Preceding with zeros: %010d \n", 1977);
-    ec_printf ("Some different radices: %d %x %o\n", 100, 100, 100);
-    ec_printf ("floats: %4.2f\n", 3.1416);
-    ec_printf ("Width trick: %*d \n", 5, 10);
-    ec_printf ("%s \n", "A string");
-    ec_printf ("UTF Characters: %!U\n", 0x1F36C);
-    ec_printf ("Boolean: %!B\n", true);
-    ec_printf ("IPv4: %!^i\n", 0xC0A80101);
-
-    ec_ipv6_t ipv6 =
-    {
-        .display_string.byte1 = 0x2001,
-        .display_string.byte2 = 0x0db8,
-        .display_string.byte3 = 0x85a3,
-        .display_string.byte4 = 0x0000,
-        .display_string.byte5 = 0x0000,
-        .display_string.byte6 = 0x8a2e,
-        .display_string.byte7 = 0x0370,
-        .display_string.byte8 = 0x7334
-    };
-    ec_printf ("IPv6: %!I\n", ipv6);
-
-    ec_ipv6_t ipv6_2 =
-    {{ /* Reverses order of bytes */
-        0x2001, 0x0db8, 0x85a3, 0x0000,
-        0x0000, 0x8a2e, 0x0370, 0x7334
-    }};
-    ec_printf ("IPv6: %!I\n", ipv6_2);
-
-    ec_printf ("GitHub Premium Support: %!11P\n", 18774484820);
-
-    ec_mac_t mac;
-    mac.MAC = 0xABCDE1ABCDE2;
-    ec_printf ("MAC: %!m\r\n", mac);
-    ec_printf ("MAC: %!^M\r\n", 0xABCDE1ABCDE2);
-    ec_printf ("Cisco MAC: %!c\r\n", mac);
-    ec_printf ("Cisco MAC: %!^C\r\n", 0xABCDE1ABCDE2);
-
-    struct tm _time;
-    _time.tm_hour = 13;
-    _time.tm_min = 14;
-    _time.tm_sec = 15;
-    ec_printf ("Time: %!^t\n", _time);
-    return 0;
+  char buffer [50];
+  int n, a=5, b=3;
+  n = ec_sprintf (buffer, "%d plus %d is %d", a, b, a+b);
+  ec_printf ("[%s] is a string %d chars long\n",buffer,n);
+  return 0;
 }
 ```
 
 Output:
 ```
-Characters: a A 
-Decimals: 1977 650000
-Preceding with blanks:       1977 
-Preceding with zeros:       1977 
-Some different radices: 100 64 144
-floats: 3.14
-Width trick:    10 
-A string 
-UTF Characters: 🍬
-Boolean: True
-IPv4: 192.168.1.1
-IPv6: 2001:db8:85a3:0:0:8a2e:370:7334
-IPv6: 7334:370:8a2e:0:0:85a3:db8:2001
-GitHub Premium Support: +18774484820
-MAC: ab:cd:e1:ab:cd:e2
-MAC: AB:CD:E1:AB:CD:E2
-Cisco MAC: abcd.e1ab.cde2
-Cisco MAC: ABCD.E1AB.CDE2
-Time: 01:14:15 PM
+[5 plus 3 is 8] is a string 13 chars long
 ```
 
 # ⏱️ Benchmark
