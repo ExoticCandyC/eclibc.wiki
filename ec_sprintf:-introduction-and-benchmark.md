@@ -119,15 +119,19 @@ ec_sprintf(temp, "Hello! This is a string with some %.6f double and some %.5f fl
 ```
 Comparison test results:
     Iterations: 50,000,000
-    "glibc printf":
-        Start:	Fri Aug 12 16:27:34 2022
-        Finish:	Fri Aug 12 16:28:08 2022
-        Elapsed time: 34,031,464[us]
-    "eclibc ec_printf":
-        Start:	Fri Aug 12 16:28:08 2022
-        Finish:	Fri Aug 12 16:28:20 2022
-        Elapsed time: 12,267,133[us]
-    "eclibc ec_printf" is 177.4198665654% aka 2.77x faster than "glibc printf".
+        "glibc_sprintf" statistics:
+            Start:     Mon Aug 15 17:14:49 2022
+            Finish:    Mon Aug 15 17:15:24 2022
+            Elapsed:   35,062,836[us]
+        "eclibc_ec_sprintf" statistics:
+            Start:     Mon Aug 15 17:15:24 2022
+            Finish:    Mon Aug 15 17:15:35 2022
+            Elapsed:   11,500,015[us]
+
+Benchmark graph:
+    Speed percentile - higher is better:
+        glibc_sprintf        >  32.79% [######           ]
+        eclibc_ec_sprintf    > 100.00% [#################]
 ```
 
 ### Complex formatting
