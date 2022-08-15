@@ -71,7 +71,7 @@ The function "ec_performance_compare" from <ec/benchmark/compare.h> has been use
 3. Complex format printing: Mixing different specifier formats to get the average performance.<br />
 4. All three tests at the same time together.
 
-<p align="center"><img src="https://quickchart.io/chart/render/zm-027168ee-a474-4ea9-9c91-24523f57b82d?f=.png" /></p>
+<p align="center"><img src="https://raw.githubusercontent.com/ExoticCandyC/media/main/sprintf_bench.webp" /></p>
 
 ## 📄 Comparison log output
 
